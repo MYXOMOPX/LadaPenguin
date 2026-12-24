@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Новогоднее видео</title>
+<link rel="stylesheet" href="style.css">
+<main class="cinema">
+  <div class="player">
+    <video controls controlslist="nodownload" playsinline preload="metadata" aria-label="Новогоднее видео"></video>
+    <a hidden class="replay-link" href="./">[НАЖМИ ЧТОБЫ ОТСКАНИРОВАТЬ QR]</a>
+  </div>
+  <p hidden>Не удалось открыть видео.</p>
+</main>
+<script>
+const player = document.querySelector('video')
+const link = document.querySelector('.replay-link')
+player.onended = () => {
+  link.hidden = false
+  if(document.fullscreenElement === player) document.exitFullscreen().catch(()=>{})
+}
+player.onplay = player.onseeking = () => { link.hidden = true }
+player.onerror = () => {
+  link.hidden = true
+  player.parentElement.hidden = true
+  document.querySelector('p').hidden = false
+}
+player.src = 'video.mp4'
+</script>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Помочь Ладе!</title>
+<link rel="stylesheet" href="style.css">
+<main>
+  <svg viewBox="0 0 160 170" role="img" aria-label="Пингвин в новогодней шапке">
+    <ellipse cx="80" cy="159" rx="68" ry="7" fill="#07203c"/>
+    <g fill="#ffb238"><ellipse cx="54" cy="154" rx="23" ry="9"/><ellipse cx="106" cy="154" rx="23" ry="9"/></g>
+    <path fill="#09162a" d="M30 80C30 10 130 10 130 80Q165 134 132 120Q130 158 80 158T28 120Q-5 134 30 80"/>
+    <path fill="ivory" d="M80 66C44 42 32 86 55 101Q21 151 80 153Q139 151 105 101C128 86 116 42 80 66"/>
+    <circle cx="62" cy="80" r="4"/><circle cx="98" cy="80" r="4"/>
+    <path fill="orange" d="M69 87Q80 82 91 87L80 96Z"/>
+    <path stroke="#ed3942" stroke-width="14" stroke-linecap="round" fill="none" d="M37 99Q80 113 123 99M105 105l7 27"/>
+    <path fill="#ef3842" d="M31 58Q48 -13 110 12L143 40L114 34L123 48Z"/>
+    <path stroke="white" stroke-width="16" stroke-linecap="round" d="M31 58L125 47"/>
+    <circle fill="white" cx="141" cy="40" r="12"/>
+  </svg>
+  <p>Тут должна была быть ссылка на перевод. Но Тинькофф так больше не умеет. Поэтому просто вот тебе красивая кнопочка. Нажми её несколько раз!</p>
+  <button>Помочь Ладе!</button>
+  <output aria-live="polite"></output>
+  <nav><a hidden href="video.html">Посмотреть видео</a></nav>
+</main>
+<script>
+const quiet = matchMedia('(prefers-reduced-motion: reduce)').matches
+function particle(x,y,symbol){
+  const el = document.createElement('i')
+  el.setAttribute('aria-hidden','true')
+  el.textContent = symbol
+  el.style.left = x+'px'
+  el.style.top = y+'px'
+  document.body.append(el)
+  return el
+}
+for(let n=0;n<95;n++){
+  const flake = particle(Math.random()*innerWidth,Math.random()*innerHeight,'•')
+  flake.style.opacity = Math.random()*.65
+  flake.style.fontSize = 8+Math.random()*18+'px'
+  if(!quiet) flake.animate({top:['-25px','100vh']},{
+    duration:8000+Math.random()*15000,delay:-Math.random()*20000,iterations:Infinity
+  })
+}
+const story = [
+  'Покликай ещё!',
+  'Слышишь хруст?',
+  'Это пингвин в снегу!',
+  'Торчит один клюв…',
+  'Уже пять! Дай пять!',
+  'Ура, вылез!',
+  'А что у него в лапах?',
+  'Подарок для Лады!',
+  'На нём записка…',
+  '«Открыть на 30-м клике»',
+  'А если пораньше?',
+  'Пингвин хмурится.',
+  'Ладно, по правилам!',
+  'Развяжем бантик?',
+  'Половина пути!',
+  'Бантик развязан!',
+  'И где теперь лента?',
+  'Пингвин, а ну стой!',
+  'Уже шарф связал…',
+  'До 30 ещё десять!',
+  'Коробка дрожит…',
+  'Там кто-то есть?',
+  'Тук-тук!',
+  'В ответ тоже стучат!',
+  'Ещё пять кликов!',
+  'Крышка скрипит…',
+  'В щёлке виден клюв!',
+  'Осталось два!',
+  'И последний…',
+  '30! У Лады два пингвина!'
+]
+const messages = [
+  'Покликай ещё!',
+  'Лада улыбается!',
+  'Пингвин одобряет!',
+  'Ещё разок за Ладу!',
+  'Ого, вот это темп!',
+  'А теперь мизинцем!',
+  'Пингвин в восторге!',
+  'Лада шлёт сердечко!',
+  'Кнопка ещё держится!',
+  'Пингвин сбился со счёта!',
+  'А ведь это затягивает!'
+]
+const reply = document.querySelector('output')
+let count = 0
+document.querySelector('button').onclick = event => {
+  count++
+  if(count <= story.length){
+    reply.textContent = story[count-1]
+  } else if(count % 3 === 0){
+    reply.textContent = 'Проверь ТБанк!'
+  } else {
+    const choices = messages.filter(message => message !== reply.textContent)
+    reply.textContent = choices[Math.floor(Math.random()*choices.length)]
+  }
+  const box = event.currentTarget.getBoundingClientRect()
+  const symbol = ['❤️','⭐','❄️','🎁','🐧'][(count-1)%5]
+  for(let n=0;n<20;n++){
+    const angle = n*Math.PI/10
+    const r = quiet ? 90 : 80+Math.random()*130
+    const item = particle(box.left+box.width/2-12,box.top+16,symbol)
+    const end = 'translate('+Math.cos(angle)*r+'px,'+Math.sin(angle)*r+'px)'
+    item.animate({transform:[quiet?end:'scale(.3)',end],opacity:[1,1,0]},900).onfinish = ()=>item.remove()
+  }
+}
+fetch('video.mp4',{method:'HEAD'}).then(response=>{
+  if(response.ok) document.querySelector('nav a').hidden=false
+}).catch(()=>{})
+</script>
+</html>
